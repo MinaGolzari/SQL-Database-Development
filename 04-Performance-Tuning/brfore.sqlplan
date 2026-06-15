@@ -1,0 +1,641 @@
+<?xml version="1.0" encoding="utf-16"?>
+<!-- File: brfore.sqlplan (before-index snapshot). Open in SSMS with Query_Execution_Plan.sql workload. -->
+<ShowPlanXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="1.564" Build="16.0.1180.1" xmlns="http://schemas.microsoft.com/sqlserver/2004/07/showplan">
+  <BatchSequence>
+    <Batch>
+      <Statements>
+        <StmtSimple StatementCompId="1" StatementId="1" StatementText="SET STATISTICS IO ON;&#xA;" StatementType="SET STATS" RetrievedFromCache="false" />
+      </Statements>
+      <Statements>
+        <StmtSimple StatementCompId="2" StatementId="2" StatementText="SET STATISTICS TIME ON;&#xA;" StatementType="SET STATS" RetrievedFromCache="false" />
+      </Statements>
+    </Batch>
+    <Batch>
+      <Statements>
+        <StmtSimple StatementCompId="1" StatementEstRows="638.497" StatementId="1" StatementOptmLevel="FULL" StatementOptmEarlyAbortReason="TimeOut" CardinalityEstimationModelVersion="130" StatementSubTreeCost="0.970485" StatementText="SELECT&#xA;    c.CustomerName,&#xA;    SUM(il.Quantity * il.UnitPrice) AS Revenue&#xA;FROM Sales.Customers c&#xA;JOIN Sales.Invoices i&#xA;    ON c.CustomerID = i.CustomerID&#xA;JOIN Sales.InvoiceLines il&#xA;    ON i.InvoiceID = il.InvoiceID&#xA;GROUP BY c.CustomerName" StatementType="SELECT" QueryHash="0xBDEDD1651D6733AC" QueryPlanHash="0xF2D860A7F69E2402" RetrievedFromCache="true" StatementSqlHandle="0x0900D725C1BBCD3C805B0F472D54802FB8E20000000000000000000000000000000000000000000000000000" DatabaseContextSettingsId="2" ParentObjectId="0" StatementParameterizationType="0" SecurityPolicyApplied="true">
+          <StatementSetOptions ANSI_NULLS="true" ANSI_PADDING="true" ANSI_WARNINGS="true" ARITHABORT="true" CONCAT_NULL_YIELDS_NULL="true" NUMERIC_ROUNDABORT="false" QUOTED_IDENTIFIER="true" />
+          <QueryPlan NonParallelPlanReason="NonParallelizableIntrinsicFunction" CachedPlanSize="184" CompileTime="149" CompileCPU="68" CompileMemory="1680">
+            <Warnings>
+              <PlanAffectingConvert ConvertIssue="Cardinality Estimate" Expression="CONVERT_IMPLICIT(sql_variant,[sp].[SalesTerritory],0)" />
+              <PlanAffectingConvert ConvertIssue="Seek Plan" Expression="CONVERT_IMPLICIT(sql_variant,[sp].[SalesTerritory],0)=session_context(N'SalesTerritory')" />
+            </Warnings>
+            <MemoryGrantInfo SerialRequiredMemory="6144" SerialDesiredMemory="35904" GrantedMemory="0" MaxUsedMemory="0" />
+            <OptimizerHardwareDependentProperties EstimatedAvailableMemoryGrant="311514" EstimatedPagesCached="77878" EstimatedAvailableDegreeOfParallelism="2" MaxCompileMemory="8712" />
+            <OptimizerStatsUsage>
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Statistics="[UQ_Sales_Customers_CustomerName]" ModificationCount="61" SamplingPercent="100" LastUpdate="2016-06-02T10:07:35.24" />
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Application]" Table="[StateProvinces]" Statistics="[IX_Application_StateProvinces_SalesTerritory]" ModificationCount="0" SamplingPercent="100" LastUpdate="2016-06-02T10:04:27.94" />
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Sales]" Table="[InvoiceLines]" Statistics="[FK_Sales_InvoiceLines_StockItemID]" ModificationCount="12292" SamplingPercent="27.4471" LastUpdate="2016-06-02T10:39:45.15" />
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Sales]" Table="[Invoices]" Statistics="[IX_Invoices_CustomerID_Covering]" ModificationCount="0" SamplingPercent="100" LastUpdate="2026-06-04T16:11:01.74" />
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Sales]" Table="[Invoices]" Statistics="[FK_Sales_Invoices_DeliveryMethodID]" ModificationCount="1604" SamplingPercent="19.5992" LastUpdate="2016-06-02T10:45:36.31" />
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Sales]" Table="[Invoices]" Statistics="[FK_Sales_Invoices_OrderID]" ModificationCount="3308" SamplingPercent="19.7896" LastUpdate="2016-06-02T10:41:15.07" />
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Sales]" Table="[InvoiceLines]" Statistics="[FK_Sales_InvoiceLines_PackageTypeID]" ModificationCount="10945" SamplingPercent="27.3036" LastUpdate="2016-06-02T10:41:04.86" />
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Application]" Table="[StateProvinces]" Statistics="[FK_Application_StateProvinces_CountryID]" ModificationCount="0" SamplingPercent="100" LastUpdate="2016-06-02T10:04:22.94" />
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Statistics="[FK_Sales_Customers_DeliveryMethodID]" ModificationCount="61" SamplingPercent="100" LastUpdate="2016-06-02T10:07:53.04" />
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Sales]" Table="[Invoices]" Statistics="[IX_Invoices_CustomerID]" ModificationCount="0" SamplingPercent="100" LastUpdate="2026-06-04T16:07:11.87" />
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Sales]" Table="[Invoices]" Statistics="[FK_Sales_Invoices_SalespersonPersonID]" ModificationCount="5491" SamplingPercent="20.2525" LastUpdate="2016-06-02T10:34:55.87" />
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Statistics="[FK_Sales_Customers_BuyingGroupID]" ModificationCount="61" SamplingPercent="100" LastUpdate="2016-06-02T10:07:38.01" />
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Statistics="[FK_Sales_Customers_PostalCityID]" ModificationCount="61" SamplingPercent="100" LastUpdate="2016-06-02T10:08:03.06" />
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Statistics="[IX_Sales_Customers_Perf_20160301_06]" ModificationCount="61" SamplingPercent="100" LastUpdate="2016-06-02T10:08:08.06" />
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Sales]" Table="[Invoices]" Statistics="[FK_Sales_Invoices_ContactPersonID]" ModificationCount="3987" SamplingPercent="20.0262" LastUpdate="2016-06-02T10:39:24.63" />
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Statistics="[FK_Sales_Customers_PrimaryContactPersonID]" ModificationCount="61" SamplingPercent="100" LastUpdate="2016-06-02T10:07:43.02" />
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Sales]" Table="[Invoices]" Statistics="[FK_Sales_Invoices_PackedByPersonID]" ModificationCount="4724" SamplingPercent="20.1274" LastUpdate="2016-06-02T10:37:24.87" />
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Statistics="[PK_Sales_Customers]" ModificationCount="61" SamplingPercent="100" LastUpdate="2016-06-02T10:07:35.17" />
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Application]" Table="[StateProvinces]" Statistics="[PK_Application_StateProvinces]" ModificationCount="0" SamplingPercent="100" LastUpdate="2016-06-02T10:07:35.13" />
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Statistics="[FK_Sales_Customers_CustomerCategoryID]" ModificationCount="61" SamplingPercent="100" LastUpdate="2016-06-02T10:08:13.08" />
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Statistics="[FK_Sales_Customers_AlternateContactPersonID]" ModificationCount="61" SamplingPercent="100" LastUpdate="2016-06-02T10:07:48.04" />
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Sales]" Table="[Invoices]" Statistics="[IX_Sales_Invoices_ConfirmedDeliveryTime]" ModificationCount="3812" SamplingPercent="22.5708" LastUpdate="2016-06-02T10:45:05.2" />
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Application]" Table="[StateProvinces]" Statistics="[UQ_Application_StateProvinces_StateProvinceName]" ModificationCount="0" SamplingPercent="100" LastUpdate="2016-06-02T10:04:20.26" />
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Sales]" Table="[Invoices]" Statistics="[FK_Sales_Invoices_BillToCustomerID]" ModificationCount="7449" SamplingPercent="20.7164" LastUpdate="2016-06-02T10:29:18.25" />
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Sales]" Table="[Invoices]" Statistics="[FK_Sales_Invoices_AccountsPersonID]" ModificationCount="3527" SamplingPercent="19.8185" LastUpdate="2016-06-02T10:40:44.41" />
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Statistics="[FK_Sales_Customers_DeliveryCityID]" ModificationCount="61" SamplingPercent="100" LastUpdate="2016-06-02T10:07:58.06" />
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Sales]" Table="[InvoiceLines]" Statistics="[FK_Sales_InvoiceLines_InvoiceID]" ModificationCount="13596" SamplingPercent="27.5592" LastUpdate="2016-06-02T10:38:45.29" />
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Sales]" Table="[Invoices]" Statistics="[FK_Sales_Invoices_CustomerID]" ModificationCount="4261" SamplingPercent="20.0848" LastUpdate="2016-06-02T10:38:35.48" />
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Sales]" Table="[Invoices]" Statistics="[PK_Sales_Invoices]" ModificationCount="0" SamplingPercent="17.2061" LastUpdate="2016-06-02T10:54:55.62" />
+              <StatisticsInfo Database="[WideWorldImporters]" Schema="[Application]" Table="[Cities]" Statistics="[FK_Application_Cities_StateProvinceID]" ModificationCount="246" SamplingPercent="100" LastUpdate="2016-06-02T10:07:23.97" />
+            </OptimizerStatsUsage>
+            <RelOp AvgRowSize="128" EstimateCPU="0" EstimateIO="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Batch" EstimateRows="638.497" LogicalOp="Compute Scalar" NodeId="0" Parallel="false" PhysicalOp="Compute Scalar" EstimatedTotalSubtreeCost="0.970485">
+              <OutputList>
+                <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Alias="[c]" Column="CustomerName" />
+                <ColumnReference Column="Expr1010" />
+              </OutputList>
+              <ComputeScalar>
+                <DefinedValues>
+                  <DefinedValue>
+                    <ColumnReference Column="Expr1010" />
+                    <ScalarOperator ScalarString="CASE WHEN [Expr1025]=(0) THEN NULL ELSE [Expr1026] END">
+                      <IF>
+                        <Condition>
+                          <ScalarOperator>
+                            <Compare CompareOp="EQ">
+                              <ScalarOperator>
+                                <Identifier>
+                                  <ColumnReference Column="Expr1025" />
+                                </Identifier>
+                              </ScalarOperator>
+                              <ScalarOperator>
+                                <Const ConstValue="(0)" />
+                              </ScalarOperator>
+                            </Compare>
+                          </ScalarOperator>
+                        </Condition>
+                        <Then>
+                          <ScalarOperator>
+                            <Const ConstValue="NULL" />
+                          </ScalarOperator>
+                        </Then>
+                        <Else>
+                          <ScalarOperator>
+                            <Identifier>
+                              <ColumnReference Column="Expr1026" />
+                            </Identifier>
+                          </ScalarOperator>
+                        </Else>
+                      </IF>
+                    </ScalarOperator>
+                  </DefinedValue>
+                </DefinedValues>
+                <RelOp AvgRowSize="128" EstimateCPU="0.138078" EstimateIO="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Batch" EstimateRows="638.497" LogicalOp="Aggregate" NodeId="1" Parallel="false" PhysicalOp="Hash Match" EstimatedTotalSubtreeCost="0.970485">
+                  <OutputList>
+                    <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Alias="[c]" Column="CustomerName" />
+                    <ColumnReference Column="Expr1025" />
+                    <ColumnReference Column="Expr1026" />
+                  </OutputList>
+                  <MemoryFractions Input="1" Output="1" />
+                  <Hash>
+                    <DefinedValues>
+                      <DefinedValue>
+                        <ColumnReference Column="Expr1025" />
+                        <ScalarOperator ScalarString="COUNT_BIG([Expr1014])">
+                          <Aggregate AggType="COUNT_BIG" Distinct="false">
+                            <ScalarOperator>
+                              <Identifier>
+                                <ColumnReference Column="Expr1014" />
+                              </Identifier>
+                            </ScalarOperator>
+                          </Aggregate>
+                        </ScalarOperator>
+                      </DefinedValue>
+                      <DefinedValue>
+                        <ColumnReference Column="Expr1026" />
+                        <ScalarOperator ScalarString="SUM([Expr1014])">
+                          <Aggregate AggType="SUM" Distinct="false">
+                            <ScalarOperator>
+                              <Identifier>
+                                <ColumnReference Column="Expr1014" />
+                              </Identifier>
+                            </ScalarOperator>
+                          </Aggregate>
+                        </ScalarOperator>
+                      </DefinedValue>
+                    </DefinedValues>
+                    <HashKeysBuild>
+                      <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Alias="[c]" Column="CustomerName" />
+                    </HashKeysBuild>
+                    <BuildResidual>
+                      <ScalarOperator ScalarString="[WideWorldImporters].[Sales].[Customers].[CustomerName] as [c].[CustomerName] = [WideWorldImporters].[Sales].[Customers].[CustomerName] as [c].[CustomerName]">
+                        <Compare CompareOp="IS">
+                          <ScalarOperator>
+                            <Identifier>
+                              <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Alias="[c]" Column="CustomerName" />
+                            </Identifier>
+                          </ScalarOperator>
+                          <ScalarOperator>
+                            <Identifier>
+                              <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Alias="[c]" Column="CustomerName" />
+                            </Identifier>
+                          </ScalarOperator>
+                        </Compare>
+                      </ScalarOperator>
+                    </BuildResidual>
+                    <RelOp AvgRowSize="128" EstimateCPU="0.506778" EstimateIO="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Batch" EstimateRows="195207" LogicalOp="Inner Join" NodeId="2" Parallel="false" PhysicalOp="Hash Match" EstimatedTotalSubtreeCost="0.832407">
+                      <OutputList>
+                        <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Alias="[c]" Column="CustomerName" />
+                        <ColumnReference Column="Expr1014" />
+                      </OutputList>
+                      <MemoryFractions Input="0.99086" Output="0.99086" />
+                      <Hash>
+                        <DefinedValues />
+                        <HashKeysBuild>
+                          <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[Invoices]" Alias="[i]" Column="InvoiceID" />
+                        </HashKeysBuild>
+                        <HashKeysProbe>
+                          <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[InvoiceLines]" Alias="[il]" Column="InvoiceID" />
+                        </HashKeysProbe>
+                        <RelOp AvgRowSize="115" EstimateCPU="0.0430009" EstimateIO="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Batch" EstimateRows="67950.5" LogicalOp="Inner Join" NodeId="3" Parallel="false" PhysicalOp="Hash Match" EstimatedTotalSubtreeCost="0.277316">
+                          <OutputList>
+                            <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Alias="[c]" Column="CustomerName" />
+                            <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[Invoices]" Alias="[i]" Column="InvoiceID" />
+                          </OutputList>
+                          <MemoryFractions Input="0.000806452" Output="0.000806452" />
+                          <Hash>
+                            <DefinedValues />
+                            <HashKeysBuild>
+                              <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Alias="[c]" Column="CustomerID" />
+                            </HashKeysBuild>
+                            <HashKeysProbe>
+                              <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[Invoices]" Alias="[i]" Column="CustomerID" />
+                            </HashKeysProbe>
+                            <RelOp AvgRowSize="115" EstimateCPU="0.00277134" EstimateIO="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row" EstimateRows="663" LogicalOp="Left Semi Join" NodeId="4" Parallel="false" PhysicalOp="Nested Loops" EstimatedTotalSubtreeCost="0.0353702">
+                              <OutputList>
+                                <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Alias="[c]" Column="CustomerID" />
+                                <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Alias="[c]" Column="CustomerName" />
+                              </OutputList>
+                              <NestedLoops Optimized="false">
+                                <OuterReferences>
+                                  <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Alias="[c]" Column="DeliveryCityID" />
+                                </OuterReferences>
+                                <RelOp AvgRowSize="119" EstimateCPU="0.0008863" EstimateIO="0.0305324" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row" EstimateRows="663" EstimatedRowsRead="663" LogicalOp="Clustered Index Scan" NodeId="5" Parallel="false" PhysicalOp="Clustered Index Scan" EstimatedTotalSubtreeCost="0.0314187" TableCardinality="663">
+                                  <OutputList>
+                                    <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Alias="[c]" Column="CustomerID" />
+                                    <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Alias="[c]" Column="CustomerName" />
+                                    <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Alias="[c]" Column="DeliveryCityID" />
+                                  </OutputList>
+                                  <IndexScan Ordered="false" ForcedIndex="false" ForceScan="false" NoExpandHint="false" Storage="RowStore">
+                                    <DefinedValues>
+                                      <DefinedValue>
+                                        <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Alias="[c]" Column="CustomerID" />
+                                      </DefinedValue>
+                                      <DefinedValue>
+                                        <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Alias="[c]" Column="CustomerName" />
+                                      </DefinedValue>
+                                      <DefinedValue>
+                                        <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Alias="[c]" Column="DeliveryCityID" />
+                                      </DefinedValue>
+                                    </DefinedValues>
+                                    <Object Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Index="[PK_Sales_Customers]" Alias="[c]" IndexKind="Clustered" Storage="RowStore" />
+                                  </IndexScan>
+                                </RelOp>
+                                <RelOp AvgRowSize="9" EstimateCPU="3E-07" EstimateIO="0" EstimateRebinds="661.877" EstimateRewinds="0.123282" EstimatedExecutionMode="Row" EstimateRows="1" EstimateRowsWithoutRowGoal="3" LogicalOp="Concatenation" NodeId="6" Parallel="false" PhysicalOp="Concatenation" EstimatedTotalSubtreeCost="0.0011802">
+                                  <OutputList />
+                                  <Concat>
+                                    <DefinedValues />
+                                    <RelOp AvgRowSize="9" EstimateCPU="6.8E-07" EstimateIO="0" EstimateRebinds="0" EstimateRewinds="662" EstimatedExecutionMode="Row" EstimateRows="1" LogicalOp="Filter" NodeId="7" Parallel="false" PhysicalOp="Filter" EstimatedTotalSubtreeCost="0.001114">
+                                      <OutputList />
+                                      <Filter StartupExpression="true">
+                                        <RelOp AvgRowSize="9" EstimateCPU="1.157E-06" EstimateIO="0" EstimateRebinds="0" EstimateRewinds="662" EstimatedExecutionMode="Row" EstimateRows="1" LogicalOp="Constant Scan" NodeId="8" Parallel="false" PhysicalOp="Constant Scan" EstimatedTotalSubtreeCost="0.000663157">
+                                          <OutputList />
+                                          <ConstantScan />
+                                        </RelOp>
+                                        <Predicate>
+                                          <ScalarOperator ScalarString="is_rolemember(N'db_owner')&lt;&gt;(0)">
+                                            <Compare CompareOp="NE">
+                                              <ScalarOperator>
+                                                <Intrinsic FunctionName="is_rolemember">
+                                                  <ScalarOperator>
+                                                    <Const ConstValue="N'db_owner'" />
+                                                  </ScalarOperator>
+                                                  <ScalarOperator>
+                                                    <Const ConstValue="" />
+                                                  </ScalarOperator>
+                                                </Intrinsic>
+                                              </ScalarOperator>
+                                              <ScalarOperator>
+                                                <Const ConstValue="(0)" />
+                                              </ScalarOperator>
+                                            </Compare>
+                                          </ScalarOperator>
+                                        </Predicate>
+                                      </Filter>
+                                    </RelOp>
+                                    <RelOp AvgRowSize="9" EstimateCPU="8.8E-07" EstimateIO="0" EstimateRebinds="661.877" EstimateRewinds="0.123282" EstimatedExecutionMode="Row" EstimateRows="1" LogicalOp="Filter" NodeId="9" Parallel="false" PhysicalOp="Filter" EstimatedTotalSubtreeCost="0.970486">
+                                      <OutputList />
+                                      <Filter StartupExpression="false">
+                                        <RelOp AvgRowSize="61" EstimateCPU="4.18E-06" EstimateIO="0" EstimateRebinds="661.877" EstimateRewinds="0.123282" EstimatedExecutionMode="Row" EstimateRows="1" LogicalOp="Left Outer Join" NodeId="10" Parallel="false" PhysicalOp="Nested Loops" EstimatedTotalSubtreeCost="0.970486">
+                                          <OutputList>
+                                            <ColumnReference Column="Expr1013" />
+                                          </OutputList>
+                                          <NestedLoops Optimized="false">
+                                            <RelOp AvgRowSize="9" EstimateCPU="1.157E-06" EstimateIO="0" EstimateRebinds="0" EstimateRewinds="662" EstimatedExecutionMode="Row" EstimateRows="1" LogicalOp="Constant Scan" NodeId="11" Parallel="false" PhysicalOp="Constant Scan" EstimatedTotalSubtreeCost="0.000663157">
+                                              <OutputList />
+                                              <ConstantScan />
+                                            </RelOp>
+                                            <RelOp AvgRowSize="61" EstimateCPU="4.8E-07" EstimateIO="0" EstimateRebinds="661.877" EstimateRewinds="0.123282" EstimatedExecutionMode="Row" EstimateRows="1" LogicalOp="Assert" NodeId="12" Parallel="false" PhysicalOp="Assert" EstimatedTotalSubtreeCost="0.970486">
+                                              <OutputList>
+                                                <ColumnReference Column="Expr1013" />
+                                              </OutputList>
+                                              <Assert StartupExpression="false">
+                                                <RelOp AvgRowSize="69" EstimateCPU="1.1E-06" EstimateIO="0" EstimateRebinds="661.877" EstimateRewinds="0.123282" EstimatedExecutionMode="Row" EstimateRows="1" LogicalOp="Aggregate" NodeId="13" Parallel="false" PhysicalOp="Stream Aggregate" EstimatedTotalSubtreeCost="0.970486">
+                                                  <OutputList>
+                                                    <ColumnReference Column="Expr1012" />
+                                                    <ColumnReference Column="Expr1013" />
+                                                  </OutputList>
+                                                  <StreamAggregate>
+                                                    <DefinedValues>
+                                                      <DefinedValue>
+                                                        <ColumnReference Column="Expr1012" />
+                                                        <ScalarOperator ScalarString="Count(*)">
+                                                          <Aggregate AggType="countstar" Distinct="false" />
+                                                        </ScalarOperator>
+                                                      </DefinedValue>
+                                                      <DefinedValue>
+                                                        <ColumnReference Column="Expr1013" />
+                                                        <ScalarOperator ScalarString="ANY([WideWorldImporters].[Application].[StateProvinces].[SalesTerritory] as [sp].[SalesTerritory])">
+                                                          <Aggregate AggType="ANY" Distinct="false">
+                                                            <ScalarOperator>
+                                                              <Identifier>
+                                                                <ColumnReference Database="[WideWorldImporters]" Schema="[Application]" Table="[StateProvinces]" Alias="[sp]" Column="SalesTerritory" />
+                                                              </Identifier>
+                                                            </ScalarOperator>
+                                                          </Aggregate>
+                                                        </ScalarOperator>
+                                                      </DefinedValue>
+                                                    </DefinedValues>
+                                                    <RelOp AvgRowSize="61" EstimateCPU="4.18E-06" EstimateIO="0" EstimateRebinds="661.877" EstimateRewinds="0.123282" EstimatedExecutionMode="Row" EstimateRows="1" LogicalOp="Inner Join" NodeId="14" Parallel="false" PhysicalOp="Nested Loops" EstimatedTotalSubtreeCost="0.970486">
+                                                      <OutputList>
+                                                        <ColumnReference Database="[WideWorldImporters]" Schema="[Application]" Table="[StateProvinces]" Alias="[sp]" Column="SalesTerritory" />
+                                                      </OutputList>
+                                                      <NestedLoops Optimized="false">
+                                                        <OuterReferences>
+                                                          <ColumnReference Database="[WideWorldImporters]" Schema="[Application]" Table="[Cities]" Alias="[c]" Column="StateProvinceID" />
+                                                        </OuterReferences>
+                                                        <RelOp AvgRowSize="11" EstimateCPU="0.0001581" EstimateIO="0.003125" EstimateRebinds="661.877" EstimateRewinds="0.123282" EstimatedExecutionMode="Row" EstimateRows="1" EstimatedRowsRead="1" LogicalOp="Clustered Index Seek" NodeId="15" Parallel="false" PhysicalOp="Clustered Index Seek" EstimatedTotalSubtreeCost="0.970486" TableCardinality="37940">
+                                                          <OutputList>
+                                                            <ColumnReference Database="[WideWorldImporters]" Schema="[Application]" Table="[Cities]" Alias="[c]" Column="StateProvinceID" />
+                                                          </OutputList>
+                                                          <IndexScan Ordered="true" ScanDirection="FORWARD" ForcedIndex="false" ForceSeek="false" ForceScan="false" NoExpandHint="false" Storage="RowStore">
+                                                            <DefinedValues>
+                                                              <DefinedValue>
+                                                                <ColumnReference Database="[WideWorldImporters]" Schema="[Application]" Table="[Cities]" Alias="[c]" Column="StateProvinceID" />
+                                                              </DefinedValue>
+                                                            </DefinedValues>
+                                                            <Object Database="[WideWorldImporters]" Schema="[Application]" Table="[Cities]" Index="[PK_Application_Cities]" Alias="[c]" TableReferenceId="1" IndexKind="Clustered" Storage="RowStore" />
+                                                            <SeekPredicates>
+                                                              <SeekPredicateNew>
+                                                                <SeekKeys>
+                                                                  <Prefix ScanType="EQ">
+                                                                    <RangeColumns>
+                                                                      <ColumnReference Database="[WideWorldImporters]" Schema="[Application]" Table="[Cities]" Alias="[c]" Column="CityID" />
+                                                                    </RangeColumns>
+                                                                    <RangeExpressions>
+                                                                      <ScalarOperator ScalarString="[WideWorldImporters].[Sales].[Customers].[DeliveryCityID] as [c].[DeliveryCityID]">
+                                                                        <Identifier>
+                                                                          <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Alias="[c]" Column="DeliveryCityID" />
+                                                                        </Identifier>
+                                                                      </ScalarOperator>
+                                                                    </RangeExpressions>
+                                                                  </Prefix>
+                                                                </SeekKeys>
+                                                              </SeekPredicateNew>
+                                                            </SeekPredicates>
+                                                          </IndexScan>
+                                                        </RelOp>
+                                                        <RelOp AvgRowSize="61" EstimateCPU="0.0001581" EstimateIO="0.003125" EstimateRebinds="661.877" EstimateRewinds="0.123282" EstimatedExecutionMode="Row" EstimateRows="1" EstimatedRowsRead="1" LogicalOp="Clustered Index Seek" NodeId="16" Parallel="false" PhysicalOp="Clustered Index Seek" EstimatedTotalSubtreeCost="0.232945" TableCardinality="53">
+                                                          <OutputList>
+                                                            <ColumnReference Database="[WideWorldImporters]" Schema="[Application]" Table="[StateProvinces]" Alias="[sp]" Column="SalesTerritory" />
+                                                          </OutputList>
+                                                          <IndexScan Ordered="true" ScanDirection="FORWARD" ForcedIndex="false" ForceSeek="false" ForceScan="false" NoExpandHint="false" Storage="RowStore">
+                                                            <DefinedValues>
+                                                              <DefinedValue>
+                                                                <ColumnReference Database="[WideWorldImporters]" Schema="[Application]" Table="[StateProvinces]" Alias="[sp]" Column="SalesTerritory" />
+                                                              </DefinedValue>
+                                                            </DefinedValues>
+                                                            <Object Database="[WideWorldImporters]" Schema="[Application]" Table="[StateProvinces]" Index="[PK_Application_StateProvinces]" Alias="[sp]" TableReferenceId="1" IndexKind="Clustered" Storage="RowStore" />
+                                                            <SeekPredicates>
+                                                              <SeekPredicateNew>
+                                                                <SeekKeys>
+                                                                  <Prefix ScanType="EQ">
+                                                                    <RangeColumns>
+                                                                      <ColumnReference Database="[WideWorldImporters]" Schema="[Application]" Table="[StateProvinces]" Alias="[sp]" Column="StateProvinceID" />
+                                                                    </RangeColumns>
+                                                                    <RangeExpressions>
+                                                                      <ScalarOperator ScalarString="[WideWorldImporters].[Application].[Cities].[StateProvinceID] as [c].[StateProvinceID]">
+                                                                        <Identifier>
+                                                                          <ColumnReference Database="[WideWorldImporters]" Schema="[Application]" Table="[Cities]" Alias="[c]" Column="StateProvinceID" />
+                                                                        </Identifier>
+                                                                      </ScalarOperator>
+                                                                    </RangeExpressions>
+                                                                  </Prefix>
+                                                                </SeekKeys>
+                                                              </SeekPredicateNew>
+                                                            </SeekPredicates>
+                                                          </IndexScan>
+                                                        </RelOp>
+                                                      </NestedLoops>
+                                                    </RelOp>
+                                                  </StreamAggregate>
+                                                </RelOp>
+                                                <Predicate>
+                                                  <ScalarOperator ScalarString="CASE WHEN [Expr1012]&gt;(1) THEN (0) ELSE NULL END">
+                                                    <IF>
+                                                      <Condition>
+                                                        <ScalarOperator>
+                                                          <Compare CompareOp="GT">
+                                                            <ScalarOperator>
+                                                              <Identifier>
+                                                                <ColumnReference Column="Expr1012" />
+                                                              </Identifier>
+                                                            </ScalarOperator>
+                                                            <ScalarOperator>
+                                                              <Const ConstValue="(1)" />
+                                                            </ScalarOperator>
+                                                          </Compare>
+                                                        </ScalarOperator>
+                                                      </Condition>
+                                                      <Then>
+                                                        <ScalarOperator>
+                                                          <Const ConstValue="(0)" />
+                                                        </ScalarOperator>
+                                                      </Then>
+                                                      <Else>
+                                                        <ScalarOperator>
+                                                          <Const ConstValue="NULL" />
+                                                        </ScalarOperator>
+                                                      </Else>
+                                                    </IF>
+                                                  </ScalarOperator>
+                                                </Predicate>
+                                              </Assert>
+                                            </RelOp>
+                                          </NestedLoops>
+                                        </RelOp>
+                                        <Predicate>
+                                          <ScalarOperator ScalarString="is_rolemember([Expr1013]+N' Sales')&lt;&gt;(0)">
+                                            <Compare CompareOp="NE">
+                                              <ScalarOperator>
+                                                <Intrinsic FunctionName="is_rolemember">
+                                                  <ScalarOperator>
+                                                    <Arithmetic Operation="ADD">
+                                                      <ScalarOperator>
+                                                        <Identifier>
+                                                          <ColumnReference Column="Expr1013" />
+                                                        </Identifier>
+                                                      </ScalarOperator>
+                                                      <ScalarOperator>
+                                                        <Const ConstValue="N' Sales'" />
+                                                      </ScalarOperator>
+                                                    </Arithmetic>
+                                                  </ScalarOperator>
+                                                  <ScalarOperator>
+                                                    <Const ConstValue="" />
+                                                  </ScalarOperator>
+                                                </Intrinsic>
+                                              </ScalarOperator>
+                                              <ScalarOperator>
+                                                <Const ConstValue="(0)" />
+                                              </ScalarOperator>
+                                            </Compare>
+                                          </ScalarOperator>
+                                        </Predicate>
+                                      </Filter>
+                                    </RelOp>
+                                    <RelOp AvgRowSize="9" EstimateCPU="2.46156E-05" EstimateIO="0" EstimateRebinds="661.877" EstimateRewinds="0.123282" EstimatedExecutionMode="Row" EstimateRows="1" LogicalOp="Inner Join" NodeId="17" Parallel="false" PhysicalOp="Nested Loops" EstimatedTotalSubtreeCost="0.970486">
+                                      <OutputList />
+                                      <NestedLoops Optimized="false">
+                                        <OuterReferences>
+                                          <ColumnReference Database="[WideWorldImporters]" Schema="[Application]" Table="[StateProvinces]" Alias="[sp]" Column="StateProvinceID" />
+                                        </OuterReferences>
+                                        <RelOp AvgRowSize="11" EstimateCPU="2.544E-05" EstimateIO="0" EstimateRebinds="0" EstimateRewinds="662" EstimatedExecutionMode="Row" EstimateRows="5.88889" LogicalOp="Filter" NodeId="18" Parallel="false" PhysicalOp="Filter" EstimatedTotalSubtreeCost="0.143912">
+                                          <OutputList>
+                                            <ColumnReference Database="[WideWorldImporters]" Schema="[Application]" Table="[StateProvinces]" Alias="[sp]" Column="StateProvinceID" />
+                                          </OutputList>
+                                          <Filter StartupExpression="false">
+                                            <RelOp AvgRowSize="4023" EstimateCPU="5.3E-06" EstimateIO="0" EstimateRebinds="0" EstimateRewinds="662" EstimatedExecutionMode="Row" EstimateRows="53" LogicalOp="Compute Scalar" NodeId="19" Parallel="false" PhysicalOp="Compute Scalar" EstimatedTotalSubtreeCost="0.127045">
+                                              <OutputList>
+                                                <ColumnReference Database="[WideWorldImporters]" Schema="[Application]" Table="[StateProvinces]" Alias="[sp]" Column="StateProvinceID" />
+                                                <ColumnReference Column="Expr1015" />
+                                              </OutputList>
+                                              <ComputeScalar>
+                                                <DefinedValues>
+                                                  <DefinedValue>
+                                                    <ColumnReference Column="Expr1015" />
+                                                    <ScalarOperator ScalarString="CONVERT_IMPLICIT(sql_variant,[WideWorldImporters].[Application].[StateProvinces].[SalesTerritory] as [sp].[SalesTerritory],0)">
+                                                      <Convert DataType="sql_variant" Style="0" Implicit="true">
+                                                        <ScalarOperator>
+                                                          <Identifier>
+                                                            <ColumnReference Database="[WideWorldImporters]" Schema="[Application]" Table="[StateProvinces]" Alias="[sp]" Column="SalesTerritory" />
+                                                          </Identifier>
+                                                        </ScalarOperator>
+                                                      </Convert>
+                                                    </ScalarOperator>
+                                                  </DefinedValue>
+                                                </DefinedValues>
+                                                <RelOp AvgRowSize="33" EstimateCPU="0.0001368" EstimateIO="0.0328331" EstimateRebinds="0" EstimateRewinds="662" EstimatedExecutionMode="Row" EstimateRows="53" EstimatedRowsRead="53" LogicalOp="Clustered Index Scan" NodeId="20" Parallel="false" PhysicalOp="Clustered Index Scan" EstimatedTotalSubtreeCost="0.123532" TableCardinality="53">
+                                                  <OutputList>
+                                                    <ColumnReference Database="[WideWorldImporters]" Schema="[Application]" Table="[StateProvinces]" Alias="[sp]" Column="StateProvinceID" />
+                                                    <ColumnReference Database="[WideWorldImporters]" Schema="[Application]" Table="[StateProvinces]" Alias="[sp]" Column="SalesTerritory" />
+                                                  </OutputList>
+                                                  <IndexScan Ordered="false" ForcedIndex="false" ForceScan="false" NoExpandHint="false" Storage="RowStore">
+                                                    <DefinedValues>
+                                                      <DefinedValue>
+                                                        <ColumnReference Database="[WideWorldImporters]" Schema="[Application]" Table="[StateProvinces]" Alias="[sp]" Column="StateProvinceID" />
+                                                      </DefinedValue>
+                                                      <DefinedValue>
+                                                        <ColumnReference Database="[WideWorldImporters]" Schema="[Application]" Table="[StateProvinces]" Alias="[sp]" Column="SalesTerritory" />
+                                                      </DefinedValue>
+                                                    </DefinedValues>
+                                                    <Object Database="[WideWorldImporters]" Schema="[Application]" Table="[StateProvinces]" Index="[PK_Application_StateProvinces]" Alias="[sp]" TableReferenceId="2" IndexKind="Clustered" Storage="RowStore" />
+                                                  </IndexScan>
+                                                </RelOp>
+                                              </ComputeScalar>
+                                            </RelOp>
+                                            <Predicate>
+                                              <ScalarOperator ScalarString="[Expr1015]=session_context(N'SalesTerritory')">
+                                                <Compare CompareOp="EQ">
+                                                  <ScalarOperator>
+                                                    <Identifier>
+                                                      <ColumnReference Column="Expr1015" />
+                                                    </Identifier>
+                                                  </ScalarOperator>
+                                                  <ScalarOperator>
+                                                    <Identifier>
+                                                      <ColumnReference Column="ConstExpr1011">
+                                                        <ScalarOperator>
+                                                          <Intrinsic FunctionName="session_context">
+                                                            <ScalarOperator>
+                                                              <Const ConstValue="N'SalesTerritory'" />
+                                                            </ScalarOperator>
+                                                          </Intrinsic>
+                                                        </ScalarOperator>
+                                                      </ColumnReference>
+                                                    </Identifier>
+                                                  </ScalarOperator>
+                                                </Compare>
+                                              </ScalarOperator>
+                                            </Predicate>
+                                          </Filter>
+                                        </RelOp>
+                                        <RelOp AvgRowSize="9" EstimateCPU="4.8E-07" EstimateIO="0" EstimateRebinds="3903.33" EstimateRewinds="0" EstimatedExecutionMode="Row" EstimateRows="1" LogicalOp="Filter" NodeId="21" Parallel="false" PhysicalOp="Filter" EstimatedTotalSubtreeCost="0.956649">
+                                          <OutputList />
+                                          <Filter StartupExpression="true">
+                                            <RelOp AvgRowSize="9" EstimateCPU="0.0001581" EstimateIO="0.003125" EstimateRebinds="3903.33" EstimateRewinds="0" EstimatedExecutionMode="Row" EstimateRows="1" EstimatedRowsRead="1" LogicalOp="Index Seek" NodeId="22" Parallel="false" PhysicalOp="Index Seek" EstimatedTotalSubtreeCost="0.954775" TableCardinality="37940">
+                                              <OutputList />
+                                              <IndexScan Ordered="true" ScanDirection="FORWARD" ForcedIndex="false" ForceSeek="false" ForceScan="false" NoExpandHint="false" Storage="RowStore">
+                                                <DefinedValues />
+                                                <Object Database="[WideWorldImporters]" Schema="[Application]" Table="[Cities]" Index="[FK_Application_Cities_StateProvinceID]" Alias="[c]" TableReferenceId="2" IndexKind="NonClustered" Storage="RowStore" />
+                                                <SeekPredicates>
+                                                  <SeekPredicateNew>
+                                                    <SeekKeys>
+                                                      <Prefix ScanType="EQ">
+                                                        <RangeColumns>
+                                                          <ColumnReference Database="[WideWorldImporters]" Schema="[Application]" Table="[Cities]" Alias="[c]" Column="StateProvinceID" />
+                                                          <ColumnReference Database="[WideWorldImporters]" Schema="[Application]" Table="[Cities]" Alias="[c]" Column="CityID" />
+                                                        </RangeColumns>
+                                                        <RangeExpressions>
+                                                          <ScalarOperator ScalarString="[WideWorldImporters].[Application].[StateProvinces].[StateProvinceID] as [sp].[StateProvinceID]">
+                                                            <Identifier>
+                                                              <ColumnReference Database="[WideWorldImporters]" Schema="[Application]" Table="[StateProvinces]" Alias="[sp]" Column="StateProvinceID" />
+                                                            </Identifier>
+                                                          </ScalarOperator>
+                                                          <ScalarOperator ScalarString="[WideWorldImporters].[Sales].[Customers].[DeliveryCityID] as [c].[DeliveryCityID]">
+                                                            <Identifier>
+                                                              <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[Customers]" Alias="[c]" Column="DeliveryCityID" />
+                                                            </Identifier>
+                                                          </ScalarOperator>
+                                                        </RangeExpressions>
+                                                      </Prefix>
+                                                    </SeekKeys>
+                                                  </SeekPredicateNew>
+                                                </SeekPredicates>
+                                              </IndexScan>
+                                            </RelOp>
+                                            <Predicate>
+                                              <ScalarOperator ScalarString="original_login()=N'Website'">
+                                                <Compare CompareOp="EQ">
+                                                  <ScalarOperator>
+                                                    <Intrinsic FunctionName="original_login" />
+                                                  </ScalarOperator>
+                                                  <ScalarOperator>
+                                                    <Const ConstValue="N'Website'" />
+                                                  </ScalarOperator>
+                                                </Compare>
+                                              </ScalarOperator>
+                                            </Predicate>
+                                          </Filter>
+                                        </RelOp>
+                                      </NestedLoops>
+                                    </RelOp>
+                                  </Concat>
+                                </RelOp>
+                              </NestedLoops>
+                            </RelOp>
+                            <RelOp AvgRowSize="15" EstimateCPU="0.077718" EstimateIO="0.0927546" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Row" EstimateRows="70510" EstimatedRowsRead="70510" LogicalOp="Index Scan" NodeId="23" Parallel="false" PhysicalOp="Index Scan" EstimatedTotalSubtreeCost="0.170473" TableCardinality="70510">
+                              <OutputList>
+                                <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[Invoices]" Alias="[i]" Column="InvoiceID" />
+                                <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[Invoices]" Alias="[i]" Column="CustomerID" />
+                              </OutputList>
+                              <IndexScan Ordered="false" ForcedIndex="false" ForceSeek="false" ForceScan="false" NoExpandHint="false" Storage="RowStore">
+                                <DefinedValues>
+                                  <DefinedValue>
+                                    <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[Invoices]" Alias="[i]" Column="InvoiceID" />
+                                  </DefinedValue>
+                                  <DefinedValue>
+                                    <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[Invoices]" Alias="[i]" Column="CustomerID" />
+                                  </DefinedValue>
+                                </DefinedValues>
+                                <Object Database="[WideWorldImporters]" Schema="[Sales]" Table="[Invoices]" Index="[IX_Invoices_CustomerID]" Alias="[i]" IndexKind="NonClustered" Storage="RowStore" />
+                              </IndexScan>
+                            </RelOp>
+                          </Hash>
+                        </RelOp>
+                        <RelOp AvgRowSize="28" EstimateCPU="0.00228265" EstimateIO="0" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Batch" EstimateRows="228265" LogicalOp="Compute Scalar" NodeId="24" Parallel="false" PhysicalOp="Compute Scalar" EstimatedTotalSubtreeCost="0.0483103">
+                          <OutputList>
+                            <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[InvoiceLines]" Alias="[il]" Column="InvoiceID" />
+                            <ColumnReference Column="Expr1014" />
+                          </OutputList>
+                          <ComputeScalar>
+                            <DefinedValues>
+                              <DefinedValue>
+                                <ColumnReference Column="Expr1014" />
+                                <ScalarOperator ScalarString="CONVERT_IMPLICIT(decimal(10,0),[WideWorldImporters].[Sales].[InvoiceLines].[Quantity] as [il].[Quantity],0)*[WideWorldImporters].[Sales].[InvoiceLines].[UnitPrice] as [il].[UnitPrice]">
+                                  <Arithmetic Operation="MULT">
+                                    <ScalarOperator>
+                                      <Convert DataType="decimal" Precision="10" Scale="0" Style="0" Implicit="true">
+                                        <ScalarOperator>
+                                          <Identifier>
+                                            <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[InvoiceLines]" Alias="[il]" Column="Quantity" />
+                                          </Identifier>
+                                        </ScalarOperator>
+                                      </Convert>
+                                    </ScalarOperator>
+                                    <ScalarOperator>
+                                      <Identifier>
+                                        <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[InvoiceLines]" Alias="[il]" Column="UnitPrice" />
+                                      </Identifier>
+                                    </ScalarOperator>
+                                  </Arithmetic>
+                                </ScalarOperator>
+                              </DefinedValue>
+                            </DefinedValues>
+                            <RelOp AvgRowSize="36" EstimateCPU="0.0251249" EstimateIO="0.0209028" EstimateRebinds="0" EstimateRewinds="0" EstimatedExecutionMode="Batch" EstimateRows="228265" EstimatedRowsRead="228265" LogicalOp="Index Scan" NodeId="27" Parallel="false" PhysicalOp="Index Scan" EstimatedTotalSubtreeCost="0.0460276" TableCardinality="228265">
+                              <OutputList>
+                                <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[InvoiceLines]" Alias="[il]" Column="InvoiceLineID" />
+                                <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[InvoiceLines]" Alias="[il]" Column="InvoiceID" />
+                                <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[InvoiceLines]" Alias="[il]" Column="Quantity" />
+                                <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[InvoiceLines]" Alias="[il]" Column="UnitPrice" />
+                                <ColumnReference Column="Generation1022" />
+                              </OutputList>
+                              <IndexScan Ordered="false" ForcedIndex="false" ForceSeek="false" ForceScan="false" NoExpandHint="false" Storage="ColumnStore">
+                                <DefinedValues>
+                                  <DefinedValue>
+                                    <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[InvoiceLines]" Alias="[il]" Column="InvoiceLineID" />
+                                  </DefinedValue>
+                                  <DefinedValue>
+                                    <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[InvoiceLines]" Alias="[il]" Column="InvoiceID" />
+                                  </DefinedValue>
+                                  <DefinedValue>
+                                    <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[InvoiceLines]" Alias="[il]" Column="Quantity" />
+                                  </DefinedValue>
+                                  <DefinedValue>
+                                    <ColumnReference Database="[WideWorldImporters]" Schema="[Sales]" Table="[InvoiceLines]" Alias="[il]" Column="UnitPrice" />
+                                  </DefinedValue>
+                                  <DefinedValue>
+                                    <ColumnReference Column="Generation1022" />
+                                  </DefinedValue>
+                                </DefinedValues>
+                                <Object Database="[WideWorldImporters]" Schema="[Sales]" Table="[InvoiceLines]" Index="[NCCX_Sales_InvoiceLines]" Alias="[il]" IndexKind="NonClustered" Storage="ColumnStore" />
+                              </IndexScan>
+                            </RelOp>
+                          </ComputeScalar>
+                        </RelOp>
+                      </Hash>
+                    </RelOp>
+                  </Hash>
+                </RelOp>
+              </ComputeScalar>
+            </RelOp>
+          </QueryPlan>
+        </StmtSimple>
+      </Statements>
+    </Batch>
+  </BatchSequence>
+</ShowPlanXML>
